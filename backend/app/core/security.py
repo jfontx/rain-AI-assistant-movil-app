@@ -1,10 +1,15 @@
+import os
 from datetime import datetime, timedelta
 from typing import Any, Union
 import jwt
+from dotenv import load_dotenv
 from passlib.context import CryptContext
 
-# ⚠️ EN PRODUCCIÓN, CAMBIA ESTO A UNA VARIABLE DE ENTORNO SEGURA
-SECRET_KEY = "rain_super_secret_key_development_only"
+load_dotenv()
+
+SECRET_KEY = os.getenv("JWT_SECRET", "")
+if len(SECRET_KEY) < 32:
+    raise RuntimeError("JWT_SECRET debe definirse en backend/.env con al menos 32 caracteres")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 días
 

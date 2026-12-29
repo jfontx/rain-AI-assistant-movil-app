@@ -1,6 +1,6 @@
 # Raín 🌧️ — Asistente Personal Inteligente
 
-Asistente personal multi-agente con IA local (Ollama/llama3.2), gestión financiera automática, agenda inteligente y lectura de correos. Funciona completamente **offline** con conectividad remota via Tailscale.
+Asistente personal multi-agente con IA local (Ollama/llama3.2), gestión financiera automática, agenda inteligente y lectura de correos. El modelo de IA corre en local; los datos se guardan en PostgreSQL (Supabase) o en SQLite si no se configura, y el correo usa Gmail. El acceso remoto es vía Tailscale.
 
 ## Stack tecnológico
 
@@ -137,6 +137,7 @@ curl -X POST http://localhost:8000/api/asistente/mensaje \
 
 # 4. Probar webhook bancario:
 curl -X POST http://localhost:8000/api/webhook/transaccion-bancaria \
+  -H "X-Webhook-Token: $WEBHOOK_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"texto_notificacion":"Bancolombia: Compra $45.000 en Rappi"}'
 ```

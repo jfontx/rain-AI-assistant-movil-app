@@ -1,10 +1,12 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 import json
 import logging
 
 from app.llm.ollama_client import chat_with_tools
 from app.agents.financial import registrar_transaccion
+from app.core.webhook_auth import get_webhook_user
+from app.db.models import Usuario
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +16,10 @@ class WebhookBancosRequest(BaseModel):
     texto_correo: str
 
 @router.post("/bancos")
-async def recibir_webhook_bancos(request: WebhookBancosRequest):
+async def recibir_webhook_bancos(
+    request: WebhookBancosRequest,
+    usuario: Usuario = Depends(get_webhook_user),
+):
     """
     Recibe el texto crudo de un correo/notificación de banco enviado por un atajo (iOS) o tarea en background.
     Usa el LLM para extraer la información y registrarla en la base de datos automáticamente.
@@ -60,6 +65,7 @@ Responde SOLO con el objeto JSON, sin markdown, sin explicaciones ni texto adici
             raise ValueError("No se pudo detectar el monto")
             
         transaccion = registrar_transaccion(
+            usuario_id=usuario.id,
             tipo=tipo,
             monto=monto,
             categoria=datos.get("categoria", "Otros"),
@@ -67,7 +73,7 @@ Responde SOLO con el objeto JSON, sin markdown, sin explicaciones ni texto adici
             comercio=datos.get("comercio", "Desconocido"),
             medio_pago=datos.get("medio_pago", "Desconocido"),
             moneda=datos.get("moneda", "COP").upper(),
-            origen="webhook"
+            origen="webhook_bancario"
         )
         
         return {"status": "ok", "transaccion": transaccion}

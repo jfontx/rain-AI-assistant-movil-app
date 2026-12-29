@@ -47,3 +47,9 @@ backend/raín.db
 backend/.env
 **/__pycache__/
 *.pyc
+
+# MCP client config (holds API keys)
+.agents/mcp_config.json
+
+# Local databases
+*.db

@@ -95,7 +95,7 @@ def mover_evento(usuario_id: int, evento_id: int, nueva_fecha: str) -> dict:
     """
     with Session(engine) as session:
         evento = session.get(Evento, int(evento_id))
-        if not evento:
+        if not evento or evento.usuario_id != usuario_id:
             return {"error": f"No se encontró el evento con ID {evento_id}"}
 
         evento.fecha_inicio = datetime.fromisoformat(nueva_fecha)
@@ -116,7 +116,7 @@ def marcar_completado(usuario_id: int, evento_id: int) -> dict:
     """
     with Session(engine) as session:
         evento = session.get(Evento, int(evento_id))
-        if not evento:
+        if not evento or evento.usuario_id != usuario_id:
             return {"error": f"No se encontró el evento con ID {evento_id}"}
 
         evento.estado = EstadoEvento.completado

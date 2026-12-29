@@ -24,6 +24,7 @@ pip install -r requirements.txt
 # Copiar y configurar variables de entorno
 cp .env.example .env
 # Editar .env con tus credenciales reales
+# JWT_SECRET es obligatorio; WEBHOOK_TOKEN y WEBHOOK_USER_EMAIL, para los webhooks (ver .env.example)
 ```
 
 ## Configuración del entorno (`.env`)
@@ -105,7 +106,7 @@ Este shortcut se dispara al recibir una notificación de tu banco y envía el te
 **Acción 2: Hacer solicitud URL**
 - URL: `http://TU_IP_TAILSCALE:8000/api/webhook/transaccion-bancaria`
 - Método: **POST**
-- Encabezados: `Content-Type: application/json`
+- Encabezados: `Content-Type: application/json` y `X-Webhook-Token: <tu WEBHOOK_TOKEN>`
 - Cuerpo de la solicitud: **JSON**
   ```json
   {
@@ -134,6 +135,7 @@ Este shortcut se dispara al recibir una notificación de tu banco y envía el te
 
 ```bash
 curl -X POST http://localhost:8000/api/webhook/transaccion-bancaria \
+  -H "X-Webhook-Token: $WEBHOOK_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"texto_notificacion": "Bancolombia: Compra aprobada por $45.000 en Rappi"}'
 ```

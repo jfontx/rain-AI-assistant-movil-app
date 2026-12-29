@@ -21,6 +21,7 @@ from app.routes import (
     tarjetas,
     asistente,
     webhook,
+    webhooks,
     prestamos,
     gastos_fijos,
     auth,
@@ -66,6 +67,7 @@ app.include_router(metas.router)
 app.include_router(tarjetas.router)
 app.include_router(asistente.router)
 app.include_router(webhook.router)
+app.include_router(webhooks.router)
 app.include_router(prestamos.router)
 app.include_router(gastos_fijos.router)
 app.include_router(auth.router)
